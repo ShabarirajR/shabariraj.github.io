@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shabariraj | Computer Science &amp; Data Engineering Student @ UTM</title>
+<meta name="description" content="Shabariraj (Shabariraj Rajendran) — first-year Computer Science (Data Engineering) student at Universiti Teknologi Malaysia (UTM), Johor Bahru. Building a foundation in computer science, data engineering, and modern technology. Student leader, hackathon participant, and continuous learner.">
+<meta name="keywords" content="Shabariraj, Shabariraj Rajendran, Computer Science student, Data Engineering, UTM, Universiti Teknologi Malaysia, student portfolio, Johor Bahru">
+<meta name="author" content="Shabariraj Rajendran">
+<meta name="robots" content="index, follow">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0a0f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Shabariraj | Computer Science &amp; Data Engineering Student @ UTM">
+<meta property="og:description" content="First-year Computer Science (Data Engineering) student at Universiti Teknologi Malaysia. Building a foundation in computer science, data engineering, and modern technology.">
+<meta property="og:site_name" content="Shabariraj">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Shabariraj | Computer Science &amp; Data Engineering Student @ UTM">
+<meta name="twitter:description" content="First-year Computer Science (Data Engineering) student at Universiti Teknologi Malaysia (UTM). Student leader. Continuous learner.">
+<style>
+  /* ============================================================
+     SHABARIRAJ — Personal Portfolio
+     Single-file, plain HTML5 + CSS3. No JavaScript. No assets.
+     ============================================================ */
+
+  :root {
+    /* Color palette — premium dark-tech */
+    --bg: #0a0a0f;            /* deep black */
+    --bg-elevated: #101018;   /* refined card background */
+    --bg-soft: #14141d;
+    --text: #f4f4f7;          /* primary text */
+    --text-muted: #a1a1ad;    /* muted grey, AA on dark */
+    --text-faint: #92929e;
+    --border: rgba(255, 255, 255, 0.09);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --accent: #22d3ee;        /* electric cyan */
+    --accent-2: #3b82f6;      /* electric blue */
+    --accent-soft: rgba(34, 211, 238, 0.14);
+    --accent-glow: rgba(34, 211, 238, 0.25);
+    --gradient-accent: linear-gradient(100deg, #22d3ee 0%, #3b82f6 55%, #8b5cf6 100%);
+
+    /* Typography — modern system fonts only */
+    --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+    /* Spacing & shape */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.5rem;
+    --space-6: 2rem;
+    --space-7: 3rem;
+    --space-8: 4rem;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+    --container: 1120px;
+    --header-h: 68px;
+    --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  /* ---------- Reset & base ---------- */
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Subtle technology-inspired background grid */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+    background-size: 52px 52px;
+    -webkit-mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, #000 30%, transparent 78%);
+    mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, #000 30%, transparent 78%);
+  }
+
+  h1, h2, h3, h4 {
+    margin: 0;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    font-weight: 700;
+  }
+
+  p { margin: 0 0 var(--space-4); }
+  p:last-child { margin-bottom: 0; }
+
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  ul, ol { margin: 0; padding: 0; list-style: none; }
+
+  svg { display: block; }
+
+  img, svg { max-width: 100%; }
+
+  /* Visible keyboard focus */
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::selection { background: var(--accent-glow); color: var(--text); }
+
+  /* Skip link */
+  .skip-link {
+    position: absolute;
+    top: -100%;
+    left: var(--space-4);
+    z-index: 100;
+    background: var(--accent);
+    color: #050508;
+    font-weight: 600;
+    padding: var(--space-3) var(--space-5);
+    border-radius: var(--radius-sm);
+    transition: top 0.2s var(--ease);
+  }
+  .skip-link:focus { top: var(--space-4); text-decoration: none; }
+
+  .container {
+    width: min(100% - 2.5rem, var(--container));
+    margin-inline: auto;
+  }
+
+  /* ---------- Header / Navigation ---------- */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(10, 10, 15, 0.72);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .header-inner {
+    min-height: var(--header-h);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-5);
+    flex-wrap: wrap;
+    padding-block: var(--space-3);
+  }
+
+  .brand {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: 0.08em;
+    color: var(--text);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .brand:hover { text-decoration: none; }
+  .brand .brand-dot { color: var(--accent); }
+
+  .site-header nav { min-width: 0; }
+
+  .nav-list {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+
+  .nav-list a {
+    display: inline-block;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-sm);
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.2s var(--ease), background-color 0.2s var(--ease);
+  }
+  .nav-list a:hover,
+  .nav-list a:focus-visible {
+    color: var(--text);
+    background-color: rgba(255, 255, 255, 0.06);
+    text-decoration: none;
+  }
+
+  /* ---------- Sections ---------- */
+  .section {
+    padding-block: clamp(4rem, 8vw, 7rem);
+    border-top: 1px solid var(--border);
+    scroll-margin-top: calc(var(--header-h) + 1rem);
+  }
+
+  .section-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: var(--space-3);
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  .section-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--border-strong), transparent);
+    max-width: 6rem;
+  }
+
+  .section-title {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    margin-bottom: var(--space-4);
+  }
+
+  .section-lead {
+    color: var(--text-muted);
+    max-width: 62ch;
+    margin-bottom: var(--space-7);
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    padding-block: clamp(4rem, 10vw, 8rem) clamp(3.5rem, 8vw, 6rem);
+    scroll-margin-top: var(--header-h);
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: -20% -10% auto -10%;
+    height: 120%;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 55% 45% at 78% 18%, rgba(59, 130, 246, 0.16), transparent 70%),
+      radial-gradient(ellipse 45% 50% at 12% 8%, rgba(34, 211, 238, 0.12), transparent 70%);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: clamp(2.5rem, 5vw, 4.5rem);
+    align-items: center;
+  }
+
+  .hero-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: var(--space-4);
+  }
+  .hero-kicker .dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 10px var(--accent-glow);
+    margin-right: var(--space-2);
+    vertical-align: middle;
+  }
+
+  .hero-title {
+    font-size: clamp(2.5rem, 6.5vw, 4.25rem);
+    letter-spacing: -0.035em;
+    margin-bottom: var(--space-4);
+  }
+  .hero-title .gradient-text {
+    background: var(--gradient-accent);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .hero-role {
+    font-size: clamp(1.15rem, 2.2vw, 1.4rem);
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: var(--space-4);
+  }
+
+  .hero-intro {
+    color: var(--text-muted);
+    max-width: 56ch;
+    margin-bottom: var(--space-6);
+  }
+
+  .hero-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-bottom: var(--space-7);
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    padding: 0.8rem 1.5rem;
+    border-radius: var(--radius-md);
+    border: 1px solid transparent;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease),
+                background-color 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease);
+  }
+  .btn:hover { text-decoration: none; }
+
+  .btn-primary {
+    background: var(--gradient-accent);
+    color: #050508;
+    box-shadow: 0 4px 24px rgba(34, 211, 238, 0.18);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(34, 211, 238, 0.32);
+    color: #050508;
+  }
+  .btn-primary:active { transform: translateY(0); }
+
+  .btn-secondary {
+    background: rgba(255, 255, 255, 0.04);
+    border-color: var(--border-strong);
+    color: var(--text);
+  }
+  .btn-secondary:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .btn-secondary:active { transform: translateY(0); }
+
+  /* Hero meta chips */
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    color: var(--text-muted);
+    font-size: 0.92rem;
+  }
+  .hero-meta li { display: flex; align-items: center; gap: var(--space-2); }
+  .hero-meta svg { width: 16px; height: 16px; color: var(--accent); flex-shrink: 0; }
+
+  /* Hero technology visual — CSS-only terminal card */
+  .hero-visual { position: relative; }
+
+  .hero-visual::before {
+    content: "";
+    position: absolute;
+    inset: -12%;
+    z-index: -1;
+    background: radial-gradient(circle at 50% 50%, rgba(34, 211, 238, 0.14), transparent 68%);
+    pointer-events: none;
+  }
+
+  .terminal {
+    background: linear-gradient(180deg, var(--bg-soft), var(--bg-elevated));
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255,255,255,0.02) inset;
+    overflow: hidden;
+  }
+
+  .terminal-bar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4);
+    background: rgba(255, 255, 255, 0.03);
+    border-bottom: 1px solid var(--border);
+  }
+  .terminal-dot { width: 11px; height: 11px; border-radius: 50%; background: #3a3a46; }
+  .terminal-dot:nth-child(1) { background: #ef4444; opacity: 0.75; }
+  .terminal-dot:nth-child(2) { background: #f59e0b; opacity: 0.75; }
+  .terminal-dot:nth-child(3) { background: #22c55e; opacity: 0.75; }
+  .terminal-title {
+    margin-left: var(--space-2);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text-faint);
+  }
+
+  .terminal-body {
+    padding: var(--space-5);
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    line-height: 1.9;
+    color: var(--text-muted);
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .terminal-body .prompt { color: var(--accent); }
+  .terminal-body .key { color: var(--accent-2); }
+  .terminal-body .value { color: var(--text); }
+  .terminal-body .comment { color: var(--text-faint); }
+  .terminal-cursor {
+    display: inline-block;
+    width: 8px;
+    height: 1.05em;
+    background: var(--accent);
+    vertical-align: text-bottom;
+    margin-left: 2px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .terminal-cursor { animation: blink 1.1s steps(1) infinite; }
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* ---------- Cards ---------- */
+  .card {
+    background: linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0.015));
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: clamp(1.5rem, 3vw, 2rem);
+    transition: transform 0.25s var(--ease), border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+  }
+  .card:hover {
+    border-color: rgba(34, 211, 238, 0.35);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4), 0 0 24px rgba(34, 211, 238, 0.06);
+  }
+
+  /* ---------- About ---------- */
+  .about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: clamp(2rem, 4vw, 3.5rem);
+    align-items: start;
+  }
+
+  .about-text { max-width: 62ch; }
+  .about-text p { color: var(--text-muted); }
+  .about-text p strong { color: var(--text); }
+
+  .facts { display: grid; gap: var(--space-4); }
+  .facts dt {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: var(--space-1);
+  }
+  .facts dd { margin: 0; color: var(--text); }
+
+  /* ---------- Skills ---------- */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--space-5);
+  }
+
+  .skill-card h3 { font-size: 1.15rem; margin-bottom: var(--space-2); }
+  .skill-card .skill-note { color: var(--text-faint); font-size: 0.9rem; margin-bottom: var(--space-4); }
+
+  .tags { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    line-height: 1.4;
+    transition: border-color 0.2s var(--ease), color 0.2s var(--ease);
+  }
+  .tag-learning { border-color: rgba(139, 92, 246, 0.35); color: #c4b5fd; background: rgba(139, 92, 246, 0.08); }
+  .tag-applied { border-color: rgba(34, 211, 238, 0.3); color: var(--accent); background: var(--accent-soft); }
+  .tag-inline { vertical-align: middle; }
+
+  .skills-note {
+    margin-top: var(--space-6);
+    padding: var(--space-4) var(--space-5);
+    border-left: 3px solid var(--accent);
+    background: rgba(34, 211, 238, 0.05);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+
+  /* ---------- Projects ---------- */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--space-5);
+  }
+
+  .project-card { display: flex; flex-direction: column; gap: var(--space-4); }
+  .project-card:hover { transform: translateY(-4px); }
+
+  .card-label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .card-label.academic { color: #c4b5fd; }
+  .card-label.placeholder { color: var(--text-faint); }
+
+  .project-card h3 { font-size: 1.2rem; }
+  .project-card p { color: var(--text-muted); font-size: 0.98rem; flex-grow: 1; }
+
+  .card-links { display: flex; flex-wrap: wrap; gap: var(--space-4); padding-top: var(--space-2); border-top: 1px solid var(--border); }
+  .card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--accent);
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: color 0.2s var(--ease), gap 0.2s var(--ease);
+  }
+  .card-link svg { width: 16px; height: 16px; }
+  .card-link:hover { color: var(--text); gap: 0.65rem; text-decoration: none; }
+
+  .card-placeholder { border-style: dashed; background: transparent; }
+  .card-placeholder:hover { border-color: var(--border-strong); box-shadow: none; transform: none; }
+
+  .projects-note { margin-top: var(--space-6); color: var(--text-faint); font-size: 0.92rem; max-width: 70ch; }
+  /* in-text links carry a non-color cue */
+  .projects-note a, .source-note a, .contact-closing a, .about-text a { text-decoration: underline; text-underline-offset: 3px; }
+
+  /* ---------- Experience timeline ---------- */
+  .timeline { position: relative; display: grid; gap: var(--space-5); }
+
+  .timeline-item {
+    position: relative;
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+  .timeline-item::before {
+    content: "";
+    position: absolute;
+    left: 13px;
+    top: 28px;
+    bottom: -1.25rem;
+    width: 2px;
+    background: linear-gradient(180deg, var(--border-strong), transparent);
+  }
+  .timeline-item:last-child::before { display: none; }
+
+  .timeline-marker {
+    width: 14px;
+    height: 14px;
+    margin-top: 8px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--accent);
+    box-shadow: 0 0 10px var(--accent-glow);
+    position: relative;
+    z-index: 1;
+  }
+
+  .timeline-content h3 { font-size: 1.12rem; margin-bottom: var(--space-1); }
+  .timeline-org { color: var(--accent); font-weight: 600; font-size: 0.95rem; }
+  .timeline-meta { color: var(--text-faint); font-family: var(--font-mono); font-size: 0.82rem; margin-bottom: var(--space-3); }
+  .timeline-content p { color: var(--text-muted); font-size: 0.98rem; }
+  .timeline-content .tags { margin-top: var(--space-3); }
+
+  .cert-subheading { font-size: 1.1rem; margin-bottom: var(--space-4); }
+
+  /* ---------- Certifications & achievements ---------- */
+  .cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-5); align-items: start; }
+
+  .cert-empty { border-style: dashed; background: transparent; }
+  .cert-empty h3 { font-size: 1.1rem; margin-bottom: var(--space-2); }
+  .cert-empty p { color: var(--text-muted); font-size: 0.95rem; }
+
+  .achievements { display: grid; gap: var(--space-3); }
+  .achievement-item {
+    display: flex;
+    gap: var(--space-3);
+    align-items: flex-start;
+    padding: var(--space-4);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.02);
+  }
+  .achievement-item svg { width: 20px; height: 20px; color: var(--accent); flex-shrink: 0; margin-top: 2px; }
+  .achievement-item strong { display: block; color: var(--text); }
+  .achievement-item span { color: var(--text-muted); font-size: 0.92rem; }
+
+  .source-note { margin-top: var(--space-5); color: var(--text-faint); font-size: 0.88rem; max-width: 72ch; }
+
+  /* ---------- Contact ---------- */
+  .contact { text-align: center; }
+  .contact .section-eyebrow { justify-content: center; }
+  .contact .section-eyebrow::after { display: none; }
+  .contact-title { font-size: clamp(1.9rem, 4.5vw, 3rem); margin-bottom: var(--space-4); }
+  .contact-lead { color: var(--text-muted); max-width: 58ch; margin-inline: auto; margin-bottom: var(--space-6); }
+
+  .contact-email {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: clamp(1rem, 2.4vw, 1.25rem);
+    word-break: break-all;
+    padding: var(--space-3) var(--space-5);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.03);
+    margin-bottom: var(--space-6);
+    transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease);
+  }
+  .contact-email:hover { border-color: var(--accent); background: var(--accent-soft); text-decoration: none; }
+
+  /* Social links */
+  .social-list { display: flex; justify-content: center; flex-wrap: wrap; gap: var(--space-3); margin-bottom: var(--space-6); }
+  .social-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 0.65rem 1.1rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text-muted);
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: transform 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease), background-color 0.2s var(--ease);
+  }
+  .social-link svg { width: 18px; height: 18px; }
+  .social-link:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
+    text-decoration: none;
+  }
+
+  .contact-closing { color: var(--text-faint); font-size: 0.95rem; max-width: 58ch; margin-inline: auto; }
+
+  /* ---------- Footer ---------- */
+  .site-footer { border-top: 1px solid var(--border); padding-block: var(--space-6); }
+  .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); flex-wrap: wrap; }
+  .footer-name { font-family: var(--font-mono); font-weight: 700; letter-spacing: 0.06em; }
+  .footer-name .brand-dot { color: var(--accent); }
+  .footer-note { color: var(--text-faint); font-size: 0.88rem; }
+  .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-4); min-width: 0; }
+  .footer-links a { color: var(--text-muted); font-size: 0.9rem; }
+  .footer-links a:hover { color: var(--accent); }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: minmax(0, 1fr); }
+    .hero-visual { max-width: 560px; }
+    .about-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  @media (max-width: 640px) {
+    body { font-size: 1rem; }
+    .container { width: min(100% - 1.75rem, var(--container)); }
+
+    .header-inner { justify-content: center; text-align: center; }
+    .site-header nav { width: 100%; min-width: 0; }
+    .nav-list { width: 100%; max-width: 100%; min-width: 0; justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: var(--space-1); }
+    .nav-list::-webkit-scrollbar { display: none; }
+    .nav-list a { white-space: nowrap; }
+
+    .hero-cta { flex-direction: column; align-items: stretch; }
+    .hero-cta .btn { width: 100%; }
+
+    .timeline-item { grid-template-columns: 20px minmax(0, 1fr); gap: var(--space-3); }
+    .timeline-item::before { left: 9px; }
+    .timeline-marker { width: 12px; height: 12px; }
+
+    .footer-inner { justify-content: center; text-align: center; }
+  }
+
+  @media (max-width: 420px) {
+    .projects-grid { grid-template-columns: minmax(0, 1fr); }
+    .hero-title { font-size: clamp(2.1rem, 11vw, 3rem); }
+  }
+
+  /* ---------- Reduced motion ---------- */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ===================== Header / Navigation ===================== -->
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#home" aria-label="Shabariraj — home">SHABARIRAJ<span class="brand-dot" aria-hidden="true">.</span></a>
+    <nav aria-label="Primary navigation">
+      <ul class="nav-list">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ===================== Hero ===================== -->
+  <section id="home" class="hero" aria-labelledby="hero-title">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="hero-kicker"><span class="dot" aria-hidden="true"></span>First-year student · Johor Bahru, Malaysia</p>
+        <h1 id="hero-title" class="hero-title">Hi, I'm <span class="gradient-text">Shabariraj</span>.</h1>
+        <p class="hero-role">Computer Science &amp; Data Engineering Student</p>
+        <p class="hero-intro">
+          A first-year student at Universiti Teknologi Malaysia (UTM) building my foundation in
+          computer science, data engineering, and modern technology — learning steadily, taking on
+          leadership, and exploring where data and software can make a real impact.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#projects">Explore My Work</a>
+          <a class="btn btn-secondary" href="#contact">Connect With Me</a>
+        </div>
+        <ul class="hero-meta" aria-label="Quick facts">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5Z" stroke-linejoin="round"/><path d="M6 10.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            BSc Computer Science (Data Engineering)
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-5.2-7-11a7 7 0 0 1 14 0c0 5.8-7 11-7 11Z" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.4"/></svg>
+            Universiti Teknologi Malaysia
+          </li>
+        </ul>
+      </div>
+
+      <!-- Subtle technology-inspired visual (CSS-only, factual content) -->
+      <div class="hero-visual" aria-hidden="true">
+        <div class="terminal">
+          <div class="terminal-bar">
+            <span class="terminal-dot"></span>
+            <span class="terminal-dot"></span>
+            <span class="terminal-dot"></span>
+            <span class="terminal-title">shabariraj@utm ~ portfolio</span>
+          </div>
+          <div class="terminal-body"><span class="prompt">$</span> whoami
+<span class="value">Shabariraj Rajendran</span>
+
+<span class="prompt">$</span> current
+<span class="key">programme</span> : BSc Computer Science (Data Engineering)
+<span class="key">university</span> : Universiti Teknologi Malaysia (UTM)
+<span class="key">level</span>     : Year 1 · first-year student
+<span class="key">location</span>  : Johor Bahru, Malaysia
+
+<span class="prompt">$</span> focus
+<span class="value">computer science · data engineering · building foundations</span>
+
+<span class="comment"># learning in public, growing continuously</span>
+<span class="prompt">$</span> <span class="terminal-cursor"></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== About ===================== -->
+  <section id="about" class="section" aria-labelledby="about-title">
+    <div class="container">
+      <p class="section-eyebrow">About me</p>
+      <h2 id="about-title" class="section-title">A student builder with a growing technical foundation</h2>
+
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            I'm <strong>Shabariraj</strong>, a first-year <strong>Computer Science (Data Engineering)</strong> student at
+            <strong>Universiti Teknologi Malaysia (UTM)</strong> in Johor Bahru. I'm building my foundation in
+            programming, databases, and data engineering, and I'm curious about how data and software can solve
+            real-world problems.
+          </p>
+          <p>
+            Beyond academics, I've taken on student leadership responsibilities — including as Head Prefect and Chess
+            Club President — and participated in a hackathon hosted by UTM's Google Developer Group (GDG).
+          </p>
+          <p>
+            I'm committed to continuous learning: strengthening my technical capabilities, learning in public, and
+            growing my involvement in technology communities as I move through university.
+          </p>
+        </div>
+
+        <aside class="card" aria-label="Profile at a glance">
+          <dl class="facts">
+            <div>
+              <dt>Role</dt>
+              <dd>Student</dd>
+            </div>
+            <div>
+              <dt>University</dt>
+              <dd>Universiti Teknologi Malaysia (UTM)</dd>
+            </div>
+            <div>
+              <dt>Programme</dt>
+              <dd>Bachelor of Computer Science (Data Engineering)</dd>
+            </div>
+            <div>
+              <dt>Level</dt>
+              <dd>First-year university student</dd>
+            </div>
+            <div>
+              <dt>Location</dt>
+              <dd>Johor Bahru, Johor, Malaysia</dd>
+            </div>
+            <div>
+              <dt>Interests</dt>
+              <dd>Computer science, data engineering, databases, analytics, AI &amp; emerging technologies</dd>
+            </div>
+            <div>
+              <dt>Beyond tech</dt>
+              <dd>Student leadership, event organisation, chess, continuous learning</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Skills ===================== -->
+  <section id="skills" class="section" aria-labelledby="skills-title">
+    <div class="container">
+      <p class="section-eyebrow">Technical interests &amp; skills</p>
+      <h2 id="skills-title" class="section-title">What I'm building, and what I'm learning</h2>
+      <p class="section-lead">
+        As a first-year student I'm deliberately honest about my level. Some items are verified by what I've actually
+        built; most are areas I'm actively developing. Nothing here claims professional proficiency.
+      </p>
+
+      <div class="skills-grid">
+        <article class="card skill-card">
+          <h3>Programming</h3>
+          <p class="skill-note">Foundations in progress; applied so far on my own website.</p>
+          <ul class="tags">
+            <li class="tag tag-applied">HTML5 · applied</li>
+            <li class="tag tag-applied">CSS3 · applied</li>
+            <li class="tag tag-learning">SQL · learning</li>
+            <li class="tag tag-learning">Programming fundamentals · learning</li>
+          </ul>
+        </article>
+
+        <article class="card skill-card">
+          <h3>Data Engineering</h3>
+          <p class="skill-note">Core programme focus; areas of study, not yet proven competency.</p>
+          <ul class="tags">
+            <li class="tag tag-learning">Data engineering · learning</li>
+            <li class="tag tag-learning">Database systems · learning</li>
+            <li class="tag tag-learning">Data processing &amp; analytics · exploring</li>
+            <li class="tag tag-learning">Data-driven problem solving · developing</li>
+          </ul>
+        </article>
+
+        <article class="card skill-card">
+          <h3>Technology</h3>
+          <p class="skill-note">Broader areas I'm exploring across my studies and self-learning.</p>
+          <ul class="tags">
+            <li class="tag tag-learning">Artificial intelligence · exploring</li>
+            <li class="tag tag-learning">Machine learning · exploring</li>
+            <li class="tag tag-learning">Modern software development · learning</li>
+            <li class="tag tag-learning">Technology communities · engaged</li>
+          </ul>
+        </article>
+
+        <article class="card skill-card">
+          <h3>Problem Solving</h3>
+          <p class="skill-note">Strengths shaped by study, chess, and student leadership.</p>
+          <ul class="tags">
+            <li class="tag tag-applied">Chess strategy &amp; logic · applied</li>
+            <li class="tag tag-applied">Teamwork &amp; collaboration · applied</li>
+            <li class="tag tag-applied">Event organisation · applied</li>
+            <li class="tag tag-learning">Structured thinking · developing</li>
+          </ul>
+        </article>
+      </div>
+
+      <p class="skills-note">
+        <strong>Honest labelling:</strong> <span class="tag tag-applied tag-inline">applied</span> = used in a
+        real project or verified activity; <span class="tag tag-learning tag-inline">learning / exploring /
+        developing</span> = an area I'm studying, not an established competency. Specific languages, frameworks, and tools
+        will be added as I gain verified practical experience. No proficiency percentages are shown because they wouldn't
+        be measurable or accurate.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================== Projects ===================== -->
+  <section id="projects" class="section" aria-labelledby="projects-title">
+    <div class="container">
+      <p class="section-eyebrow">Projects</p>
+      <h2 id="projects-title" class="section-title">Selected work</h2>
+      <p class="section-lead">
+        I'm early in my technical journey. Only verified projects are shown — nothing here is fabricated. Clearly
+        marked placeholders are ready for work I build next.
+      </p>
+
+      <div class="projects-grid">
+
+        <!-- Card 1: verified personal project (repository confirmed on GitHub) -->
+        <article class="card project-card">
+          <span class="card-label">Personal project · verified repository</span>
+          <h3>Personal Portfolio Website</h3>
+          <p>
+            This dark-tech personal portfolio, built from scratch as a single responsive HTML5 document with embedded
+            CSS3 — semantic structure, accessible contrast, and no frameworks or build tools.
+          </p>
+          <ul class="tags" aria-label="Technologies">
+            <li class="tag tag-applied">HTML5</li>
+            <li class="tag tag-applied">CSS3</li>
+          </ul>
+          <div class="card-links">
+            <a class="card-link" href="https://github.com/ShabarirajR/ShabarirajR.github.io" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.26 3.38.97.1-.76.4-1.26.74-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A10.52 10.52 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></svg>
+              Source repository
+            </a>
+          </div>
+        </article>
+
+        <!-- Card 2: clearly labelled academic experience (forked course repository, honest) -->
+        <article class="card project-card">
+          <span class="card-label academic">Academic · course repository</span>
+          <h3>SCST1133 Coursework Repository</h3>
+          <p>
+            UTM course repository. <strong>Forked</strong> from the course's original materials; my own contributions
+            on top are documentation (readme) rather than original software. Listed for transparency, not as an
+            original engineering project.
+          </p>
+          <div class="card-links">
+            <a class="card-link" href="https://github.com/ShabarirajR/scst1133" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.26 3.38.97.1-.76.4-1.26.74-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A10.52 10.52 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></svg>
+              View repository
+            </a>
+          </div>
+        </article>
+
+        <!-- Card 3: clearly marked placeholder -->
+        <article class="card project-card card-placeholder">
+          <span class="card-label placeholder">Placeholder · update when ready</span>
+          <h3>Your Next Project</h3>
+          <p>
+            A slot for a verified academic coursework project, hackathon build, or personal project. Add the title,
+            one-line description, technology tags, and a GitHub or live link once it's real. No fabricated details.
+          </p>
+          <ul class="tags" aria-label="Suggested tags">
+            <li class="tag">Add technology tags</li>
+          </ul>
+        </article>
+
+      </div>
+
+      <p class="projects-note">
+        Source note: LinkedIn could not be accessed for this build, so project data was verified against your public
+        GitHub. No technical projects are claimed that aren't verifiable. See your public repositories at
+        <a href="https://github.com/ShabarirajR" target="_blank" rel="noopener noreferrer">github.com/ShabarirajR</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================== Experience & Leadership ===================== -->
+  <section id="experience" class="section" aria-labelledby="experience-title">
+    <div class="container">
+      <p class="section-eyebrow">Experience &amp; leadership</p>
+      <h2 id="experience-title" class="section-title">A learning journey built on responsibility</h2>
+      <p class="section-lead">
+        Student leadership, hackathons, and community involvement shaped my responsibility, teamwork, and
+        communication. Roles below are accurate to my level as a first-year student.
+      </p>
+
+      <ol class="timeline">
+
+        <li class="timeline-item">
+          <span class="timeline-marker" aria-hidden="true"></span>
+          <article class="timeline-content">
+            <h3>Computer Science (Data Engineering) Student</h3>
+            <p class="timeline-org">Universiti Teknologi Malaysia (UTM) · Johor Bahru</p>
+            <p class="timeline-meta">Current · first year</p>
+            <p>
+              Studying Bachelor of Computer Science (Data Engineering); building foundations in programming, databases,
+              data engineering, and core computer science. Developing technical skills through coursework and
+              self-directed learning.
+            </p>
+            <ul class="tags">
+              <li class="tag">Computer Science</li>
+              <li class="tag">Data Engineering</li>
+              <li class="tag">Continuous learning</li>
+            </ul>
+          </article>
+        </li>
+
+        <li class="timeline-item">
+          <span class="timeline-marker" aria-hidden="true"></span>
+          <article class="timeline-content">
+            <h3>Hackathon Participant</h3>
+            <p class="timeline-org">Google Developer Group (GDG) · UTM</p>
+            <p class="timeline-meta">Technology community</p>
+            <p>
+              Participated in a hackathon hosted by UTM's Google Developer Group, in a technology-focused environment
+              centred on collaboration, problem-solving, and teamwork. A first step toward deeper involvement in
+              developer communities and collaborative projects.
+            </p>
+            <ul class="tags">
+              <li class="tag">Hackathon</li>
+              <li class="tag">Collaboration</li>
+              <li class="tag">Problem-solving</li>
+            </ul>
+          </article>
+        </li>
+
+        <li class="timeline-item">
+          <span class="timeline-marker" aria-hidden="true"></span>
+          <article class="timeline-content">
+            <h3>Head Prefect</h3>
+            <p class="timeline-org">Secondary school</p>
+            <p class="timeline-meta">Student leadership</p>
+            <p>
+              Took on school student-leadership responsibilities, representing students and helping lead initiatives.
+              Built communication, responsibility, teamwork, and organisational skills.
+            </p>
+            <ul class="tags">
+              <li class="tag">Leadership</li>
+              <li class="tag">Communication</li>
+              <li class="tag">Teamwork</li>
+            </ul>
+          </article>
+        </li>
+
+        <li class="timeline-item">
+          <span class="timeline-marker" aria-hidden="true"></span>
+          <article class="timeline-content">
+            <h3>District-Level Student Leader</h3>
+            <p class="timeline-org">SMK Mutiara Rini · student leadership board</p>
+            <p class="timeline-meta">District-level · secondary school</p>
+            <p>
+              Participated in the district-level student leadership board, engaging with student representation and
+              shared decision-making beyond a single school. Developed communication, collaboration, and leadership.
+            </p>
+            <ul class="tags">
+              <li class="tag">District-level</li>
+              <li class="tag">Student board</li>
+              <li class="tag">Collaboration</li>
+            </ul>
+          </article>
+        </li>
+
+        <li class="timeline-item">
+          <span class="timeline-marker" aria-hidden="true"></span>
+          <article class="timeline-content">
+            <h3>Chess Club President</h3>
+            <p class="timeline-org">Secondary school · Chess Club</p>
+            <p class="timeline-meta">Club leadership · event organisation</p>
+            <p>
+              Led the Chess Club and helped organise chess tournaments and workshops. Practised planning, teamwork,
+              event coordination, and sharing knowledge — and chess itself sharpens strategy and logical thinking.
+            </p>
+            <ul class="tags">
+              <li class="tag">Club leadership</li>
+              <li class="tag">Event organisation</li>
+              <li class="tag">Chess</li>
+            </ul>
+          </article>
+        </li>
+
+      </ol>
+
+      <p class="source-note">
+        Source note: LinkedIn could not be accessed for this build. These roles are drawn from information you provided
+        and from your public GitHub profile; school names, dates, and specific responsibilities should be confirmed
+        before publishing. Nothing here is invented.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================== Certifications & Achievements ===================== -->
+  <section id="certifications" class="section" aria-labelledby="certifications-title">
+    <div class="container">
+      <p class="section-eyebrow">Certifications &amp; achievements</p>
+      <h2 id="certifications-title" class="section-title">Recognition and verified highlights</h2>
+      <p class="section-lead">
+        Only achievements verifiable from sources available to me are listed. No certifications are invented.
+      </p>
+
+      <div class="cert-grid">
+
+        <!-- Certifications: honest empty state -->
+        <article class="card cert-empty">
+          <span class="card-label placeholder">Certifications</span>
+          <h3>No certifications listed yet</h3>
+          <p>
+            No verified technology certifications were found on your accessible profile sources, and LinkedIn could
+            not be checked for this build. This space is ready for real credentials — add certificate names, issuers,
+            dates, and verification links as you earn them. Nothing is added here that can't be verified.
+          </p>
+        </article>
+
+        <!-- Achievements: verified leadership / participation -->
+        <div>
+          <h3 class="cert-subheading">Achievements &amp; highlights</h3>
+          <ul class="achievements">
+            <li class="achievement-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3 4 6v5c0 4.5 3.4 7.8 8 9 4.6-1.2 8-4.5 8-9V6l-8-3Z" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <div><strong>Head Prefect</strong><span>Student leadership during secondary school.</span></div>
+            </li>
+            <li class="achievement-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0" stroke-linecap="round"/><path d="M16 5.2a3.2 3.2 0 0 1 0 6" stroke-linecap="round"/><path d="M18 20a6 6 0 0 0-3-5.2" stroke-linecap="round"/></svg>
+              <div><strong>District-level student leader board</strong><span>SMK Mutiara Rini student leadership board.</span></div>
+            </li>
+            <li class="achievement-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h2M13 9h2M9 13h2M13 13h2M9 17h6" stroke-linecap="round"/></svg>
+              <div><strong>Chess Club President</strong><span>Led the club; organised tournaments and workshops.</span></div>
+            </li>
+            <li class="achievement-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0V4Z" stroke-linejoin="round"/><path d="M7 5H4v1a3 3 0 0 0 3 3M17 5h3v1a3 3 0 0 1-3 3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <div><strong>Hackathon participation</strong><span>UTM Google Developer Group (GDG) hackathon.</span></div>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <p class="source-note">
+        Source note: items are drawn from information you provided and your public GitHub profile; LinkedIn could not
+        be accessed for independent verification. Confirm titles, issuers, and dates before publishing.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================== Contact ===================== -->
+  <section id="contact" class="section contact" aria-labelledby="contact-title">
+    <div class="container">
+      <p class="section-eyebrow">Contact</p>
+      <h2 id="contact-title" class="contact-title">Let's connect and build something together</h2>
+      <p class="contact-lead">
+        I'm open to learning, collaboration, technology communities, and opportunities to grow as a Computer Science
+        and Data Engineering student. Whether you're a fellow student, mentor, developer, or recruiter, I'd be glad
+        to connect and explore my work.
+      </p>
+
+      <a class="contact-email" href="mailto:shabariraj@graduate.utm.my">shabariraj@graduate.utm.my</a>
+
+      <ul class="social-list" aria-label="Social links">
+        <li>
+          <a class="social-link" href="https://www.linkedin.com/in/shabariraj-rajendran/" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.96V21h-4v-5.3c0-1.26-.02-2.9-1.77-2.9-1.77 0-2.04 1.38-2.04 2.8V21H9z"/></svg>
+            LinkedIn
+          </a>
+        </li>
+        <li>
+          <a class="social-link" href="https://github.com/ShabarirajR" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.26 3.38.97.1-.76.4-1.26.74-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A10.52 10.52 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></svg>
+            GitHub
+          </a>
+        </li>
+        <li>
+          <a class="social-link" href="https://www.instagram.com/shabariraj.tech/" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg>
+            Instagram
+          </a>
+        </li>
+      </ul>
+
+      <p class="contact-closing">
+        Connect with me on LinkedIn, explore my work on GitHub, or send an email — I'd love to hear from you.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===================== Footer ===================== -->
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <p class="footer-name">SHABARIRAJ<span class="brand-dot" aria-hidden="true">.</span></p>
+      <p class="footer-note">Computer Science (Data Engineering) · Universiti Teknologi Malaysia</p>
+    </div>
+    <ul class="footer-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <p class="footer-note">© 2026 Shabariraj Rajendran. Learn consistently. Build meaningfully. Grow continuously.</p>
+  </div>
+</footer>
+
+</body>
+</html>
